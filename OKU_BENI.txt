@@ -1,0 +1,128 @@
+NESNE TABANLI PROGRAMLAMA I - B KISMI
+Ders Kayit ve Not Sistemi
+Sorumlu: Buğra Yılmaz
+Tarih: 29.12.2026
+
+1. PROJEYE EKLENECEK DOSYALAR
+   Assessment.h / Assessment.cpp
+   Exam.h / Exam.cpp
+   Homework.h / Homework.cpp
+   Project.h / Project.cpp
+   Instructor.h / Instructor.cpp
+
+   Assessment soyut siniftir. Exam, Homework ve Project bu siniftan
+   turetilmistir. Instructor, User sinifindan turetilmistir.
+   Istisnalar kullanilarak gecersiz puan, agirlik ve sinirlar reddedilir.
+   Instructor menusu yalnizca ogretim elemanina ait derslerde islem yapar.
+
+2. TEST PROGRAMLARI (PROJENIN MAIN DOSYASINDAN AYRI DERLENIR)
+
+   Henuz diger uc grup uyesinin kodlari olmadan test edebilirsiniz.
+   Terminali B_Kismi klasorunde acin. C++17 destekli g++ gereklidir.
+
+   Degerlendirme testleri:
+   g++ -std=c++17 -I. Assessment.cpp Exam.cpp Homework.cpp Project.cpp tests/AssessmentTests.cpp -o AssessmentTests.exe
+
+   WINDOWS PowerShell: .\AssessmentTests.exe
+   Linux/macOS: ./AssessmentTests.exe
+
+   Instructor menu testleri:
+   g++ -std=c++17 -I. -Itests/stubs Assessment.cpp Exam.cpp Homework.cpp Project.cpp Instructor.cpp tests/InstructorTests.cpp -o InstructorTests.exe
+
+   WINDOWS PowerShell: .\InstructorTests.exe
+   Linux/macOS: ./InstructorTests.exe
+
+   tests/stubs altindaki dosyalar gercek proje siniflari DEGILDIR.
+   Sadece Instructor sinifinin diger uye kodlarindan bagimsiz test
+   edilmesi icin gerekli asgari test taklitleridir. Bunlari ana proje
+   klasorune kopyalamayin veya normal projeyle birlikte derlemeyin.
+   Iki test .cpp dosyasi ayri main() icerir; ana uygulama ile ayni
+   executable'a dahil edilmemelidir. Bu izole testleri gercek ekip
+   kodlarini ayni klasore koymadan once calistirin.
+
+3. D, Y VE H ILE BIRLESTIRME ICIN ORTAK ARAYUZLER
+
+   Bu imzalar UML'ye ve exception kullanan tasarima gore secilmistir.
+   Grup uyelerinin kendi kodlarinda imzalari ortaklastirmasi gerekir.
+
+   D (User.h), Instructor icin:
+     User(int userID, const std::string& name,
+          const std::string& username, const std::string& password);
+     int getID() const;
+     std::string getName() const;
+     virtual std::string getRole() = 0;
+     virtual void showMenu(Department& dept) = 0;
+     virtual void printProperties() = 0;
+     virtual ~User();
+
+   Not: User sanal metotlari const olarak yazildiysa Instructor'daki
+   override imzalarini da ayni bicimde degistirin.
+
+   D (Department.h):
+     Course* findCourse(int courseID);
+     const std::vector<Course*>& getCourses() const;
+
+   Y (Course.h):
+     Instructor* getInstructor() const;
+     const std::vector<Assessment*>& getAssessments() const;
+     void printProperties();
+     void addAssessment(Assessment* a);
+     void setPolicy(GradingPolicy* p);
+     void startGrading();
+     void enterScore(int studentID, int index, double score);
+     void finalizeGrades();
+     void printGradeList();
+
+   Dersin durumunu, toplam agirligi, kayitli ogrenciyi ve gerekli
+   diger kurallari Course denetlemelidir. Hata durumunda exception
+   atilmali ve veri degistirilmemelidir. Menu bu hatalari yakalar.
+   enterScore index'i sifir tabanlidir. Ornegin ilk degerlendirme 0.
+
+   Bellek sahipligi: Instructor'da yeni Assessment ve GradingPolicy
+   nesneleri unique_ptr ile korunur. addAssessment / setPolicy
+   basarili oldugunda nesnenin sahipligi Course'a gecer. Course
+   basarisiz islemde gelen pointer'i silmemelidir. Course destructor'i
+   sahip oldugu degerlendirmeleri ve politikayi silmelidir; politika
+   degistirilirken eski politika basarili degisiklikte silinmelidir.
+   Instructor veya Student pointer'lari Department'a aitse Course
+   bunlari silmemelidir. Her Course'un kendi politika nesnesi olmali.
+
+   H (notlandirma) siniflari icin:
+     GradingPolicy sanal destructor'a sahip olmali.
+     LetterGrading ve PassFailGrading parametresiz olusturulabilmeli.
+
+   H ve Y'nin kullanabilecegi degerlendirme API'si:
+     std::string Assessment::getName() const;
+     double Assessment::getWeight() const;
+     double Assessment::getMaxScore() const;
+     void Assessment::validateScore(double score) const;
+     double Assessment::contribution(double score) const;
+     bool Assessment::isPassing(double score) const;
+
+   Ornek olusturma:
+     new Exam("Midterm", 30)
+     new Homework("Homework", 20, 10)
+     new Exam("Final", 50, 40)
+     new Project("Project", 40, 10)
+     new Instructor(1, "Ali Kaya", "ali", "123", "Dr.")
+
+   Not: Y/H, toplam katkilarin 100 ile sinirlanmasi, yuvarlama,
+   girilmemis notlarin 0 sayilmasi ve harf notunun hesaplanmasindan
+   sorumludur. B yalnizca her degerlendirmenin kendi katkisini hesaplar.
+
+4. GITHUB
+   B'nin dal adi: assessment-instructor
+   Ana projeye 10 asil kaynak dosyasini ekleyin; test klasorlerini
+   ayri tutun. Kendi dalinizdan main'e Pull Request acin. Diger uc
+   uyenin onayi alindiktan sonra merge yapilmali.
+
+5. KONTROL
+   Assessment testleri: 24/24 basarili.
+   Instructor izole menu testleri: 9/9 basarili.
+   D, Y ve H'nin gercek kodlari henuz verilmedigi icin ortak proje
+   derlemesi ve uctan uca entegrasyon henuz dogrulanamadi.
+   B kodlarini gercek ekip dosyalarina bagladiktan sonra tekrar test edin.
+
+   Dosyalardaki sorumlu adini ve tarihi teslimden once kontrol edin.
+   Kodlari anlayarak kendi projenize uyarlayin ve yonergede istenen
+   kaynak / arac kullanimini raporda durustce belirtin.

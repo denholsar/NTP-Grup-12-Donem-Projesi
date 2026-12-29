@@ -1,0 +1,38 @@
+PASS: Exam contribution
+PASS: Homework contribution
+PASS: Final contribution
+PASS: Ornek toplam 67
+PASS: Minimum sinav notu esit
+PASS: Minimum sinav notu alti
+PASS: Minimum not sarti yok
+PASS: Homework varsayilan isPassing
+PASS: Project varsayilan isPassing
+PASS: Homework maksimum not
+PASS: Project bonus limiti
+PASS: Project bonus katkisi
+PASS: Sinav 100 uzeri reddedilir
+PASS: Negatif not reddedilir
+PASS: Odev puan siniri
+PASS: Bonus siniri asimi
+PASS: NaN reddedilir
+PASS: Sifir agirlik reddedilir
+PASS: 100 uzeri agirlik reddedilir
+PASS: Gecersiz minimum sinav notu
+PASS: Sifir maksimum odev puani
+PASS: Negatif bonus limiti
+PASS: Polymorphism
+PASS: Virtual destructor ile silme
+
+Toplam: 24 basarili, 0 basarisiz.
+
+PASS: Instructor rol ve unvan
+PASS: Yalnizca kendi dersleri listelenir
+PASS: Baska ogretim elemaninin dersindeki 6 islem engellendi
+PASS: Uc degerlendirme turu eklendi
+PASS: Politika secimi
+PASS: Not girisi baslatildi
+PASS: Gecersiz not reddedildi ve bonus not dogru indexe girdi
+PASS: Kesinlestirme ve not listesine baglanti
+PASS: Kullaniciya hata mesajlari gosterildi
+
+9/9 test basarili.
