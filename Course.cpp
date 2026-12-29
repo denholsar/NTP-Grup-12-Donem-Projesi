@@ -108,7 +108,7 @@ void Course::enroll(Student* s) {
     requireOpen("Derse kayıt");
     if (s == nullptr)
         throw std::invalid_argument("Geçersiz öğrenci.");
-    if (isEnrolled(s->getID()))
+    if (isStudentEnrolled(s->getID()))
         throw std::logic_error("Öğrenci bu derse zaten kayıtlı.");
     if (static_cast<int>(enrollments.size()) >= capacity)
         throw std::logic_error("Ders kontenjanı dolu (" + std::to_string(capacity) + "/"
@@ -207,6 +207,24 @@ void Course::printGradeList() const {
     }
 }
 
+void Course::printStudentGrade(int studentID) const {
+    int position = findEnrollmentIndex(studentID);
+    if (position == -1)
+        throw std::invalid_argument("Öğrenci bu derse kayıtlı değil.");
+    const Enrollment& e = enrollments[position];
+
+    std::cout << courseID << " " << name << " (" << statusToString(status) << ")\n";
+    for (std::size_t i = 0; i < assessments.size(); ++i)
+        std::cout << "  " << assessments[i]->getName() << ": "
+                  << formatNumber(e.getScore(static_cast<int>(i))) << "\n";
+
+    if (status == CourseStatus::Finalized)
+        std::cout << "  Ortalama: " << formatNumber(e.getAverage())
+                  << "  Harf: " << e.getLetterGrade() << "\n";
+    else
+        std::cout << "  Ortalama: -  Harf: -\n";
+}
+
 void Course::printProperties() const {
     std::cout << courseID << " " << name << " (" << credits << " kredi)\n"
               << "  Öğretim elemanı : " << instructor->getName() << "\n"
@@ -233,6 +251,6 @@ double Course::getTotalWeight() const {
     return total;
 }
 
-bool Course::isEnrolled(int studentID) const {
+bool Course::isStudentEnrolled(int studentID) const {
     return findEnrollmentIndex(studentID) != -1;
 }
