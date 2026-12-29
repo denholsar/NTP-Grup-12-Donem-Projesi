@@ -31,7 +31,9 @@ PASS: Instructor rol ve unvan
 PASS: Yalnizca kendi dersleri listelenir
 PASS: Baska ogretim elemaninin dersindeki 6 islem engellendi
 PASS: Uc degerlendirme turu eklendi
-PASS: Politika secimi
+PASS: Politika degisimi
+PASS: Secilen politika menu kapandiktan sonra da gecerli
+PASS: Const User uzerinden rol ve bilgiler
 PASS: Not girisi baslatildi
 PASS: Gecersiz not reddedildi ve bonus not dogru indexe girdi
 PASS: Kesinlestirme ve not listesine baglanti
@@ -40,4 +42,4 @@ PASS: Gecersiz secim reddedildi
 PASS: Puanlar iki ondalik basamakla gosterildi
 PASS: Menu cikisinda yazdirma ayarlari korundu
 
-12/12 test basarili.
+14/14 test basarili.

@@ -31,14 +31,14 @@ public:
     Course(int id, Instructor* instructor) : id(id), instructor(instructor) {}
     ~Course() {
         for (Assessment* assessment : assessments) delete assessment;
-        delete policy;
     }
     int getID() const { return id; }
     Instructor* getInstructor() const { return instructor; }
     const std::vector<Assessment*>& getAssessments() const { return assessments; }
     void printProperties() { propertiesPrinted++; std::cout << "Course " << id << "\n"; }
     void addAssessment(Assessment* assessment) { assessments.push_back(assessment); added++; }
-    void setPolicy(GradingPolicy* value) { delete policy; policy = value; policies++; }
+    void setPolicy(GradingPolicy* value) { policy = value; policies++; }
+    const GradingPolicy* getPolicy() const { return policy; }
     void startGrading() { started++; }
     void enterScore(int studentID, int index, double score) {
         scored++;
