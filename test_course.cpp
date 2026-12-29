@@ -59,14 +59,14 @@ int main() {
 
     std::cout << "--- 1. Kayıt kuralları ---\n";
     course.enroll(&ali);
-    check("Başarılı kayıt", course.isEnrolled(1001));
+    check("Başarılı kayıt", course.isStudentEnrolled(1001));
     expectError("Tekrar kayıt reddedilir", [&] { course.enroll(&ali); });
     course.enroll(&ayse);
     expectError("Kapasite aşımı reddedilir", [&] { course.enroll(&can); });
     check("Reddedilen kayıtlar veriyi değiştirmedi",
-          course.getEnrollments().size() == 2 && !course.isEnrolled(1003));
+          course.getEnrollments().size() == 2 && !course.isStudentEnrolled(1003));
     course.drop(1002);
-    check("Dersi bırakma", !course.isEnrolled(1002));
+    check("Dersi bırakma", !course.isStudentEnrolled(1002));
     expectError("Kayıtlı olmayan öğrenci dersi bırakamaz", [&] { course.drop(1002); });
     course.enroll(&ayse);
 
@@ -133,6 +133,9 @@ int main() {
     course.printProperties();
     std::cout << "\n";
     course.printGradeList();
+    std::cout << "\n";
+    course.printStudentGrade(1001);
+    expectError("Kayıtlı olmayan öğrencinin notu gösterilmez", [&] { course.printStudentGrade(1003); });
     std::cout << "\n";
     seminar.printGradeList();
 

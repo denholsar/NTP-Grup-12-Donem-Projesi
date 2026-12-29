@@ -57,6 +57,7 @@ public:
 
     void printGradeList() const;
     void printProperties() const;
+    void printStudentGrade(int studentID) const;
 
     int getID() const;
     const std::string& getName() const;
@@ -67,7 +68,7 @@ public:
     const std::vector<Assessment*>& getAssessments() const;
     const std::vector<Enrollment>& getEnrollments() const;
     double getTotalWeight() const;
-    bool isEnrolled(int studentID) const;
+    bool isStudentEnrolled(int studentID) const;
 };
 
 #endif
