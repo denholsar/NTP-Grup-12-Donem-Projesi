@@ -86,11 +86,11 @@ string Instructor::getTitle() const {
     return title;
 }
 
-string Instructor::getRole() {
+string Instructor::getRole() const {
     return "Instructor";
 }
 
-void Instructor::printProperties() {
+void Instructor::printProperties() const {
     cout << "ID: " << getID() << endl;
     cout << "Ogretim elemani: " << title << " " << getName() << endl;
     cout << "Rol: " << getRole() << endl;
@@ -167,21 +167,20 @@ void Instructor::changePolicy(Course* course) {
     cout << "1. LetterGrading\n2. PassFailGrading\n";
     int choice = readInt("Notlandirma politikasi: ");
 
-    unique_ptr<GradingPolicy> policy;
+    // Course politikayi silmez. Durum tutmayan bu iki nesne program
+    // boyunca yasadigi icin menu kapandiginda da kullanilabilir.
+    static LetterGrading letter;
+    static PassFailGrading passFail;
 
     if (choice == 1) {
-        policy.reset(new LetterGrading());
+        course->setPolicy(&letter);
     }
     else if (choice == 2) {
-        policy.reset(new PassFailGrading());
+        course->setPolicy(&passFail);
     }
     else {
         throw invalid_argument("Gecersiz notlandirma politikasi.");
     }
-
-    // Course politika degisikligini kabul ederse sahipligi devralir.
-    course->setPolicy(policy.get());
-    policy.release();
 
     cout << "Notlandirma politikasi degistirildi.\n";
 }

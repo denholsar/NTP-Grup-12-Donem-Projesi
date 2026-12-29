@@ -17,8 +17,8 @@ Tarih: 29.12.2026
 
 2. TEST PROGRAMLARI (PROJENIN MAIN DOSYASINDAN AYRI DERLENIR)
 
-   Henuz diger uc grup uyesinin kodlari olmadan test edebilirsiniz.
-   Terminali B_Kismi klasorunde acin. C++17 destekli g++ gereklidir.
+   Izole test icin bos bir klasore yalnizca 1. bolumdeki 10 dosyayi ve tests klasorunu kopyalayin.
+   Terminali bu klasorde acin. C++17 destekli g++ gereklidir.
 
    Degerlendirme testleri:
    g++ -std=c++17 -I. Assessment.cpp Exam.cpp Homework.cpp Project.cpp tests/AssessmentTests.cpp -o AssessmentTests.exe
@@ -50,13 +50,10 @@ Tarih: 29.12.2026
           const std::string& username, const std::string& password);
      int getID() const;
      std::string getName() const;
-     virtual std::string getRole() = 0;
+     virtual std::string getRole() const = 0;
      virtual void showMenu(Department& dept) = 0;
-     virtual void printProperties() = 0;
+     virtual void printProperties() const = 0;
      virtual ~User();
-
-   Not: User sanal metotlari const olarak yazildiysa Instructor'daki
-   override imzalarini da ayni bicimde degistirin.
 
    D (Department.h):
      Course* findCourse(int courseID);
@@ -65,27 +62,24 @@ Tarih: 29.12.2026
    Y (Course.h):
      Instructor* getInstructor() const;
      const std::vector<Assessment*>& getAssessments() const;
-     void printProperties();
+     void printProperties() const;
      void addAssessment(Assessment* a);
      void setPolicy(GradingPolicy* p);
      void startGrading();
      void enterScore(int studentID, int index, double score);
      void finalizeGrades();
-     void printGradeList();
+     void printGradeList() const;
 
    Dersin durumunu, toplam agirligi, kayitli ogrenciyi ve gerekli
    diger kurallari Course denetlemelidir. Hata durumunda exception
    atilmali ve veri degistirilmemelidir. Menu bu hatalari yakalar.
    enterScore index'i sifir tabanlidir. Ornegin ilk degerlendirme 0.
 
-   Bellek sahipligi: Instructor'da yeni Assessment ve GradingPolicy
-   nesneleri unique_ptr ile korunur. addAssessment / setPolicy
-   basarili oldugunda nesnenin sahipligi Course'a gecer. Course
-   basarisiz islemde gelen pointer'i silmemelidir. Course destructor'i
-   sahip oldugu degerlendirmeleri ve politikayi silmelidir; politika
-   degistirilirken eski politika basarili degisiklikte silinmelidir.
-   Instructor veya Student pointer'lari Department'a aitse Course
-   bunlari silmemelidir. Her Course'un kendi politika nesnesi olmali.
+   Assessment nesnesi eklenene kadar unique_ptr ile korunur.
+   Ekleme basariliysa Course nesneyi devralir ve sonunda siler.
+   Course, GradingPolicy nesnesini silmez. Instructor menusunun
+   kullandigi iki politika static oldugu icin program boyunca yasar.
+   Bu politikalar ders veya ogrenciye ozel veri tutmamalidir.
 
    H (notlandirma) siniflari icin:
      GradingPolicy sanal destructor'a sahip olmali.
@@ -118,10 +112,8 @@ Tarih: 29.12.2026
 
 5. KONTROL
    Assessment testleri: 26/26 basarili.
-   Instructor izole menu testleri: 12/12 basarili.
-   D, Y ve H'nin gercek kodlari henuz verilmedigi icin ortak proje
-   derlemesi ve uctan uca entegrasyon henuz dogrulanamadi.
-   B kodlarini gercek ekip dosyalarina bagladiktan sonra tekrar test edin.
+   Instructor izole menu testleri: 14/14 basarili.
+   Bu testler sadece B kodlarini kapsar. Tam entegrasyon icin gercek ekip dosyalariyla tekrar test edin.
 
    Dosyalardaki sorumlu adini ve tarihi teslimden once kontrol edin.
    Kodlari anlayarak kendi projenize uyarlayin ve yonergede istenen

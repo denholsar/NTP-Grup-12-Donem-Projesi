@@ -17,8 +17,8 @@ public:
     virtual ~User() {}
     int getID() const { return userID; }
     std::string getName() const { return name; }
-    virtual std::string getRole() = 0;
+    virtual std::string getRole() const = 0;
     virtual void showMenu(Department&) = 0;
-    virtual void printProperties() = 0;
+    virtual void printProperties() const = 0;
 };
 #endif

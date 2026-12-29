@@ -25,9 +25,9 @@ public:
                const std::string& title);
 
     std::string getTitle() const;
-    std::string getRole() override;
+    std::string getRole() const override;
     void showMenu(Department& dept) override;
-    void printProperties() override;
+    void printProperties() const override;
 };
 
 #endif

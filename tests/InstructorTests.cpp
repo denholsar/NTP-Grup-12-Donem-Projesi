@@ -5,6 +5,7 @@
 #include "Instructor.h"
 #include "Department.h"
 #include "Course.h"
+#include "PassFailGrading.h"
 
 #include <iostream>
 #include <sstream>
@@ -32,7 +33,7 @@ int main() {
         "2\n101\n1\nMidterm\n30\n40\n"
         "2\n101\n2\nHomework\n20\n10\n"
         "2\n101\n3\nProject\n50\n10\n"
-        "3\n101\n1\n"
+        "3\n101\n1\n3\n101\n2\n"
         "4\n101\n"
         "5\n101\n1001\n0\n"
         "5\n101\n1001\n1\n150\n"
@@ -44,6 +45,8 @@ int main() {
     streambuf* oldOutput = cout.rdbuf(output.rdbuf());
     auto flags = cout.flags();
     auto precision = cout.precision();
+    const User& user = first;
+    user.printProperties();
     first.showMenu(dept);
     cin.rdbuf(oldInput);
     cout.rdbuf(oldOutput);
@@ -63,7 +66,11 @@ int main() {
           foreign.finalized == 0 && foreign.printed == 0,
           "Baska ogretim elemaninin dersindeki 6 islem engellendi");
     check(own.added == 3, "Uc degerlendirme turu eklendi");
-    check(own.policies == 1, "Politika secimi");
+    check(own.policies == 2, "Politika degisimi");
+    check(dynamic_cast<const PassFailGrading*>(own.getPolicy()) != nullptr,
+          "Secilen politika menu kapandiktan sonra da gecerli");
+    check(user.getRole() == "Instructor" && output.str().find("Dr. Ali Kaya") != string::npos,
+          "Const User uzerinden rol ve bilgiler");
     check(own.started == 1, "Not girisi baslatildi");
     check(own.scored == 1 && own.lastStudent == 1001 &&
           own.lastIndex == 2 && own.lastScore == 105,
@@ -81,6 +88,6 @@ int main() {
           "Puanlar iki ondalik basamakla gosterildi");
     check(cout.flags() == flags && cout.precision() == precision,
           "Menu cikisinda yazdirma ayarlari korundu");
-    cout << "\n" << (12 - failed) << "/12 test basarili.\n";
+    cout << "\n" << (14 - failed) << "/14 test basarili.\n";
     return failed == 0 ? 0 : 1;
 }
