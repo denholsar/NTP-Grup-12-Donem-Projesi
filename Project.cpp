@@ -1,4 +1,4 @@
-// Sorumlu: Eylül Oral (B)
+// Sorumlu: Buğra Yılmaz (B)
 // Tarih: 29.12.2026
 #include "Project.h"
 #include <cmath>
@@ -24,5 +24,5 @@ double Project::getMaxScore() const {
 double Project::contribution(double score) const {
     validateScore(score);
     // Bonus olsa bile formülün paydasi 100 olarak kalir.
-    return getWeight() * score / 100;
+    return (getWeight() / 100.0) * score;
 }

@@ -1,4 +1,4 @@
-// Sorumlu: Eylül Oral (B)
+// Sorumlu: Buğra Yılmaz (B)
 // Tarih: 29.12.2026
 #include "Assessment.h"
 #include <cmath>

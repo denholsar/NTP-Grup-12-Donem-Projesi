@@ -1,4 +1,4 @@
-// Sorumlu: Eylül Oral (B)
+// Sorumlu: Buğra Yılmaz (B)
 // Tarih: 29.12.2026
 #include "Homework.h"
 #include <cmath>
@@ -19,5 +19,6 @@ double Homework::getMaxScore() const {
 
 double Homework::contribution(double score) const {
     validateScore(score);
-    return getWeight() * score / maxScore;
+    // Once puan oranini hesaplayarak ara carpimin tasmasini onle.
+    return getWeight() * (score / maxScore);
 }

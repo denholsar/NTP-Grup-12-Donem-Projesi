@@ -1,4 +1,4 @@
-// Sorumlu: Eylül Oral (B)
+// Sorumlu: Buğra Yılmaz (B)
 // Tarih: 29.12.2026
 #include "Assessment.h"
 #include "Exam.h"
@@ -8,6 +8,7 @@
 #include <iostream>
 #include <cmath>
 #include <limits>
+#include <type_traits>
 #include <stdexcept>
 #include <vector>
 
@@ -115,9 +116,14 @@ int main() {
           assessments[1]->getMaxScore() == 10 &&
           assessments[2]->getMaxScore() == 110, "Polymorphism");
 
-    Assessment* dynamicExam = new Exam("Test", 10);
-    delete dynamicExam;
-    check(true, "Virtual destructor ile silme");
+    check(has_virtual_destructor<Assessment>::value, "Assessment virtual destructor");
+
+    // Ara carpim tasarsa gecerli bir not sonsuza donusmemeli.
+    double largest = numeric_limits<double>::max();
+    Homework largeHomework("Large", 20, largest);
+    Project largeProject("Large", 50, largest);
+    check(largeHomework.contribution(largest) == 20, "Buyuk odev puani");
+    check(largeProject.contribution(largest) == largest / 2, "Buyuk bonus puani");
 
     cout << "\nToplam: " << passed << " basarili, " << failed << " basarisiz.\n";
     return failed == 0 ? 0 : 1;

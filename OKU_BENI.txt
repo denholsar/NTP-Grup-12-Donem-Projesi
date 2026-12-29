@@ -1,6 +1,6 @@
 NESNE TABANLI PROGRAMLAMA I - B KISMI
 Ders Kayit ve Not Sistemi
-Sorumlu: Buğra Yılmaz
+Sorumlu: Buğra Yılmaz (B)
 Tarih: 29.12.2026
 
 1. PROJEYE EKLENECEK DOSYALAR
@@ -117,8 +117,8 @@ Tarih: 29.12.2026
    uyenin onayi alindiktan sonra merge yapilmali.
 
 5. KONTROL
-   Assessment testleri: 24/24 basarili.
-   Instructor izole menu testleri: 9/9 basarili.
+   Assessment testleri: 26/26 basarili.
+   Instructor izole menu testleri: 12/12 basarili.
    D, Y ve H'nin gercek kodlari henuz verilmedigi icin ortak proje
    derlemesi ve uctan uca entegrasyon henuz dogrulanamadi.
    B kodlarini gercek ekip dosyalarina bagladiktan sonra tekrar test edin.

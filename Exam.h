@@ -1,4 +1,4 @@
-// Sorumlu: Buğra Yılmaz
+// Sorumlu: Buğra Yılmaz (B)
 // Tarih: 29.12.2026
 #ifndef EXAM_H
 #define EXAM_H

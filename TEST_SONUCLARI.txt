@@ -21,9 +21,11 @@ PASS: Gecersiz minimum sinav notu
 PASS: Sifir maksimum odev puani
 PASS: Negatif bonus limiti
 PASS: Polymorphism
-PASS: Virtual destructor ile silme
+PASS: Assessment virtual destructor
+PASS: Buyuk odev puani
+PASS: Buyuk bonus puani
 
-Toplam: 24 basarili, 0 basarisiz.
+Toplam: 26 basarili, 0 basarisiz.
 
 PASS: Instructor rol ve unvan
 PASS: Yalnizca kendi dersleri listelenir
@@ -34,5 +36,8 @@ PASS: Not girisi baslatildi
 PASS: Gecersiz not reddedildi ve bonus not dogru indexe girdi
 PASS: Kesinlestirme ve not listesine baglanti
 PASS: Kullaniciya hata mesajlari gosterildi
+PASS: Gecersiz secim reddedildi
+PASS: Puanlar iki ondalik basamakla gosterildi
+PASS: Menu cikisinda yazdirma ayarlari korundu
 
-9/9 test basarili.
+12/12 test basarili.

@@ -1,4 +1,4 @@
-// Sorumlu: Eylül Oral (B)
+// Sorumlu: Buğra Yılmaz (B)
 // Tarih: 29.12.2026
 // Bu test diger uyelerin gercek kodlari olmadan izole calisir.
 // tests/stubs yalnizca test icin kullanilir.
@@ -34,6 +34,7 @@ int main() {
         "2\n101\n3\nProject\n50\n10\n"
         "3\n101\n1\n"
         "4\n101\n"
+        "5\n101\n1001\n0\n"
         "5\n101\n1001\n1\n150\n"
         "5\n101\n1001\n3\n105\n"
         "6\n101\n7\n101\n8\n");
@@ -41,6 +42,8 @@ int main() {
 
     streambuf* oldInput = cin.rdbuf(input.rdbuf());
     streambuf* oldOutput = cout.rdbuf(output.rdbuf());
+    auto flags = cout.flags();
+    auto precision = cout.precision();
     first.showMenu(dept);
     cin.rdbuf(oldInput);
     cout.rdbuf(oldOutput);
@@ -71,6 +74,13 @@ int main() {
           output.str().find("Gecersiz not") != string::npos,
           "Kullaniciya hata mesajlari gosterildi");
 
-    cout << "\n" << (9 - failed) << "/9 test basarili.\n";
+    check(output.str().find("Gecersiz degerlendirme secimi") != string::npos,
+          "Gecersiz secim reddedildi");
+    check(output.str().find("Midterm (Maksimum: 100.00)") != string::npos &&
+          output.str().find("Not kaydedildi: 105.00") != string::npos,
+          "Puanlar iki ondalik basamakla gosterildi");
+    check(cout.flags() == flags && cout.precision() == precision,
+          "Menu cikisinda yazdirma ayarlari korundu");
+    cout << "\n" << (12 - failed) << "/12 test basarili.\n";
     return failed == 0 ? 0 : 1;
 }

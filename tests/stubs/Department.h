@@ -1,4 +1,4 @@
-// B test destek dosyasi - Sorumlu: Eylül Oral (B)
+// B test destek dosyasi - Sorumlu: Buğra Yılmaz (B)
 // Tarih: 29.12.2026
 // Yalnizca B testleri icin sahte Department. Projeye eklemeyin.
 #ifndef TEST_DEPARTMENT_H

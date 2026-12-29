@@ -1,4 +1,4 @@
-// Sorumlu: Eylül Oral (B)
+// Sorumlu: Buğra Yılmaz (B)
 // Tarih: 29.12.2026
 #include "Instructor.h"
 #include "Department.h"
@@ -22,6 +22,13 @@ using namespace std;
 
 // Konsoldan girilen sayinin tam ve gecerli olmasini kontrol eder.
 namespace {
+    // Sadece puani bicimlendir, diger menulerin cout ayarlarini koru.
+    string formatScore(double score) {
+        ostringstream text;
+        text << fixed << setprecision(2) << score;
+        return text.str();
+    }
+
     int readInt(const string& message) {
         cout << message;
         string input;
@@ -191,7 +198,7 @@ void Instructor::enterStudentScore(Course* course) {
     cout << "\nDegerlendirmeler:\n";
     for (size_t i = 0; i < assessments.size(); i++) {
         cout << i + 1 << ". " << assessments[i]->getName()
-             << " (Maksimum: " << assessments[i]->getMaxScore() << ")\n";
+             << " (Maksimum: " << formatScore(assessments[i]->getMaxScore()) << ")\n";
     }
 
     int index = readInt("Degerlendirme seciniz: ");
@@ -205,7 +212,7 @@ void Instructor::enterStudentScore(Course* course) {
     assessments[index - 1]->validateScore(score);
     course->enterScore(studentID, index - 1, score);
 
-    cout << fixed << setprecision(2) << "Not kaydedildi: " << score << "\n";
+    cout << "Not kaydedildi: " << formatScore(score) << "\n";
 }
 
 void Instructor::showMenu(Department& dept) {
