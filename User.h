@@ -5,7 +5,6 @@
 
 #ifndef USER_H
 #define USER_H
-
 #include <string>
 
 // Döngüsel include sorununu önlemek için ileri bildirim (forward declaration)

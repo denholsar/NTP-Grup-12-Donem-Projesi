@@ -5,7 +5,6 @@
 
 #ifndef DEPARTMENT_H
 #define DEPARTMENT_H
-
 #include "User.h"
 #include "Student.h"
 #include "Course.h"
