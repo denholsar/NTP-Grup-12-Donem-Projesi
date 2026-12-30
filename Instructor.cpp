@@ -1,8 +1,9 @@
 // Sorumlu: Buğra Yılmaz (B)
-// Tarih: 29.12.2026
+// Tarih: 30.12.2026
 #include "Instructor.h"
 #include "Department.h"
 #include "Course.h"
+#include "Student.h"
 #include "Assessment.h"
 #include "Exam.h"
 #include "Homework.h"
@@ -20,7 +21,6 @@
 
 using namespace std;
 
-// Konsoldan girilen sayinin tam ve gecerli olmasini kontrol eder.
 namespace {
     // Sadece puani bicimlendir, diger menulerin cout ayarlarini koru.
     string formatScore(double score) {
@@ -73,6 +73,28 @@ namespace {
         }
         return text;
     }
+
+    // Course kurallari tekrar denetler. Menu gereksiz bilgi istemeden once uyarir.
+    void checkStatus(const Course* course, int choice) {
+        CourseStatus status = course->getStatus();
+        if (choice == 7) return;
+        if (status == CourseStatus::Finalized)
+            throw runtime_error("Notlar kesinlesti. Listeyi gormek icin 7'yi seciniz.");
+        if (choice <= 4 && status == CourseStatus::Grading)
+            throw runtime_error("Not girisi zaten basladi. Not girmek icin 5'i seciniz.");
+        if (choice >= 5 && status == CourseStatus::Open)
+            throw runtime_error("Once 4. Not girisini baslat secenegini kullaniniz.");
+    }
+
+    bool confirmFinalization() {
+        cout << "Girilmemis notlar 0 kabul edilecek. Bu islem geri alinamaz.\n";
+        while (true) {
+            string answer = readText("Notlar kesinlestirilsin mi? (E/H, 0 - Geri don): ");
+            if (answer == "E" || answer == "e") return true;
+            if (answer == "H" || answer == "h" || answer == "0") return false;
+            cout << "Lutfen E, H veya 0 giriniz.\n";
+        }
+    }
 }
 
 Instructor::Instructor(int userID, const string& name,
@@ -115,7 +137,21 @@ void Instructor::listOwnCourses(Department& dept) {
 
 // Her ders islemi oncesinde sahiplik kontrolu yapilir.
 Course* Instructor::selectOwnCourse(Department& dept) {
-    int courseID = readInt("Ders kimligi: ");
+    bool found = false;
+    cout << "\n--- Dersleriniz ---\n";
+    for (Course* item : dept.getCourses()) {
+        if (item && item->getInstructor() == this) {
+            cout << item->getID() << " - " << item->getName()
+                 << " (" << statusToString(item->getStatus()) << ")\n";
+            found = true;
+        }
+    }
+    if (!found) {
+        cout << "Size ait ders bulunamadi.\n";
+        return nullptr;
+    }
+    int courseID = readInt("Ders kimligi (0 - Geri don): ");
+    if (courseID == 0) return nullptr;
     Course* course = dept.findCourse(courseID);
 
     if (course == nullptr) {
@@ -126,19 +162,32 @@ Course* Instructor::selectOwnCourse(Department& dept) {
         throw runtime_error("Bu ders size ait degil. Islem yapamazsiniz.");
     }
 
+    cout << "Secilen ders: " << courseID << " - " << course->getName() << "\n";
     return course;
 }
 
 void Instructor::addAssessmentToCourse(Course* course) {
-    cout << "1. Exam\n2. Homework\n3. Project\n";
+    double total = course->getTotalWeight();
+    double remaining = total < 100 ? 100 - total : 0;
+    cout << "Mevcut agirlik: %" << formatScore(total)
+         << "   Kalan agirlik: %" << formatScore(remaining) << "\n";
+    if (remaining == 0) {
+        cout << "Toplam agirlik %100. Yeni degerlendirme eklenemez.\n";
+        return;
+    }
+    cout << "1. Sinav (Exam)\n2. Odev (Homework)\n3. Proje (Project)\n0. Geri don\n";
     int type = readInt("Degerlendirme turu: ");
+    if (type == 0) return;
 
     if (type < 1 || type > 3) {
         throw invalid_argument("Gecersiz degerlendirme turu.");
     }
 
     string name = readText("Degerlendirme adi: ");
-    double weight = readDouble("Agirlik (%): ");
+    double weight = readDouble("Agirlik (%, 0 - Geri don): ");
+    if (weight == 0) return;
+    if (weight < 0 || weight > remaining + 1e-6)
+        throw invalid_argument("Agirlik pozitif olmali ve kalan agirligi asmamali.");
 
     // Course eklemeyi kabul etmezse unique_ptr nesneyi otomatik siler.
     unique_ptr<Assessment> assessment;
@@ -164,8 +213,10 @@ void Instructor::addAssessmentToCourse(Course* course) {
 }
 
 void Instructor::changePolicy(Course* course) {
-    cout << "1. LetterGrading\n2. PassFailGrading\n";
+    cout << "1. Harf notu (AA-FF, LetterGrading)\n"
+         << "2. Yeterli / Yetersiz (YT/YZ, PassFailGrading)\n0. Geri don\n";
     int choice = readInt("Notlandirma politikasi: ");
+    if (choice == 0) return;
 
     // Course politikayi silmez. Durum tutmayan bu iki nesne program
     // boyunca yasadigi icin menu kapandiginda da kullanilabilir.
@@ -192,7 +243,26 @@ void Instructor::enterStudentScore(Course* course) {
         throw runtime_error("Dersin degerlendirmesi bulunamadi.");
     }
 
-    int studentID = readInt("Ogrenci numarasi: ");
+    const auto& enrollments = course->getEnrollments();
+    if (enrollments.empty()) {
+        cout << "Bu derse kayitli ogrenci yok.\n";
+        return;
+    }
+    cout << "\n--- Kayitli ogrenciler ---\n";
+    for (const auto& record : enrollments) {
+        const Student* student = record.getStudent();
+        cout << student->getID() << " - " << student->getName() << "\n";
+    }
+    int studentID = readInt("Ogrenci numarasi (0 - Geri don): ");
+    if (studentID == 0) return;
+    const Student* selected = nullptr;
+    for (const auto& record : enrollments) {
+        if (record.getStudent()->getID() == studentID) {
+            selected = record.getStudent();
+            break;
+        }
+    }
+    if (!selected) throw invalid_argument("Bu ogrenci derse kayitli degil.");
 
     cout << "\nDegerlendirmeler:\n";
     for (size_t i = 0; i < assessments.size(); i++) {
@@ -200,18 +270,29 @@ void Instructor::enterStudentScore(Course* course) {
              << " (Maksimum: " << formatScore(assessments[i]->getMaxScore()) << ")\n";
     }
 
-    int index = readInt("Degerlendirme seciniz: ");
+    int index = readInt("Degerlendirme numarasi (0 - Geri don): ");
+    if (index == 0) return;
     if (index < 1 || static_cast<size_t>(index) > assessments.size()) {
         throw out_of_range("Gecersiz degerlendirme secimi.");
     }
 
-    double score = readDouble("Not: ");
-
     // Ekrandaki sira 1'den baslar, vector indexi ise 0'dan baslar.
-    assessments[index - 1]->validateScore(score);
+    const Assessment* assessment = assessments[index - 1];
+    string type = "Degerlendirme";
+    if (dynamic_cast<const Exam*>(assessment)) type = "Sinav";
+    else if (dynamic_cast<const Homework*>(assessment)) type = "Odev";
+    else if (dynamic_cast<const Project*>(assessment)) type = "Proje";
+    cout << "Ogrenci: " << selected->getName() << " (" << studentID << ")\n"
+         << "Degerlendirme: " << assessment->getName() << " (" << type << ")\n"
+         << "Gecerli puan araligi: 0.00 - " << formatScore(assessment->getMaxScore()) << "\n";
+    // Sifir gecerli bir nottur, bu adimda iptal icin -1 kullanilir.
+    double score = readDouble("Not (geri donmek icin -1): ");
+    if (score == -1) return;
+    assessment->validateScore(score);
     course->enterScore(studentID, index - 1, score);
 
-    cout << "Not kaydedildi: " << formatScore(score) << "\n";
+    cout << selected->getName() << " - " << assessment->getName()
+         << " - Not kaydedildi: " << formatScore(score) << "\n";
 }
 
 void Instructor::showMenu(Department& dept) {
@@ -244,6 +325,8 @@ void Instructor::showMenu(Department& dept) {
             }
 
             Course* course = selectOwnCourse(dept);
+            if (!course) continue;
+            checkStatus(course, choice);
 
             // Asil ders kurallari Course sinifi tarafindan denetlenir.
             switch (choice) {
@@ -261,6 +344,10 @@ void Instructor::showMenu(Department& dept) {
                 enterStudentScore(course);
                 break;
             case 6:
+                if (!confirmFinalization()) {
+                    cout << "Kesinlestirme iptal edildi.\n";
+                    break;
+                }
                 course->finalizeGrades();
                 cout << "Notlar kesinlestirildi.\n";
                 break;

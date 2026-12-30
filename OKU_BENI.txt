@@ -15,6 +15,10 @@ Tarih: 29.12.2026
    Istisnalar kullanilarak gecersiz puan, agirlik ve sinirlar reddedilir.
    Instructor menusu yalnizca ogretim elemanina ait derslerde islem yapar.
 
+   Ders, ogrenci, degerlendirme ve politika seciminde 0 ile geri donulur.
+   Not girisinde 0 gecerli bir puandir; geri donmek icin -1 girilir.
+   Kesinlestirmede E onaylar, H veya 0 iptal eder.
+
 2. TEST PROGRAMLARI (PROJENIN MAIN DOSYASINDAN AYRI DERLENIR)
 
    Izole test icin bos bir klasore yalnizca 1. bolumdeki 10 dosyayi ve tests klasorunu kopyalayin.
@@ -112,7 +116,7 @@ Tarih: 29.12.2026
 
 5. KONTROL
    Assessment testleri: 26/26 basarili.
-   Instructor izole menu testleri: 14/14 basarili.
+   Instructor izole menu testleri: 22/22 basarili.
    Bu testler sadece B kodlarini kapsar. Tam entegrasyon icin gercek ekip dosyalariyla tekrar test edin.
 
    Dosyalardaki sorumlu adini ve tarihi teslimden once kontrol edin.

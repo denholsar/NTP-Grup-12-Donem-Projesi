@@ -1,5 +1,5 @@
 // Sorumlu: Buğra Yılmaz (B)
-// Tarih: 29.12.2026
+// Tarih: 30.12.2026
 // Bu test diger uyelerin gercek kodlari olmadan izole calisir.
 // tests/stubs yalnizca test icin kullanilir.
 #include "Instructor.h"
@@ -19,6 +19,8 @@ int main() {
 
     Course own(101, &first);
     Course foreign(102, &second);
+    Student student(1001, "Can Er");
+    own.enroll(&student);
 
     Department dept;
     dept.addCourse(&own);
@@ -30,15 +32,22 @@ int main() {
     istringstream input(
         "1\n"
         "2\n102\n3\n102\n4\n102\n5\n102\n6\n102\n7\n102\n"
+        "5\n0\n2\n101\n0\n3\n101\n0\n"
+        "5\n101\n6\n101\n"
         "2\n101\n1\nMidterm\n30\n40\n"
         "2\n101\n2\nHomework\n20\n10\n"
         "2\n101\n3\nProject\n50\n10\n"
+        "2\n101\n"
         "3\n101\n1\n3\n101\n2\n"
         "4\n101\n"
+        "5\n101\n0\n5\n101\n9999\n"
+        "5\n101\n1001\n4\n"
         "5\n101\n1001\n0\n"
+        "5\n101\n1001\n3\n-1\n"
         "5\n101\n1001\n1\n150\n"
+        "6\n101\nx\nH\n"
         "5\n101\n1001\n3\n105\n"
-        "6\n101\n7\n101\n8\n");
+        "6\n101\ne\n5\n101\n7\n101\n8\n");
     ostringstream output;
 
     streambuf* oldInput = cin.rdbuf(input.rdbuf());
@@ -88,6 +97,24 @@ int main() {
           "Puanlar iki ondalik basamakla gosterildi");
     check(cout.flags() == flags && cout.precision() == precision,
           "Menu cikisinda yazdirma ayarlari korundu");
-    cout << "\n" << (14 - failed) << "/14 test basarili.\n";
+    const string log = output.str();
+    check(log.find("101 - Test Dersi") != string::npos &&
+          log.find("102 - Test Dersi") == string::npos, "Ders seciminde yetki");
+    check(log.find("1001 - Can Er") != string::npos &&
+          log.find("Bu ogrenci derse kayitli degil") != string::npos, "Ogrenci secimi");
+    check(log.find("Once 4.") != string::npos && log.find("Notlar kesinlesti.") != string::npos,
+          "Ders durumuna gore erken uyari");
+    check(log.find("Project (Proje)") != string::npos &&
+          log.find("0.00 - 110.00") != string::npos &&
+          log.find("Can Er - Project - Not kaydedildi: 105.00") != string::npos, "Not ozeti");
+    check(log.find("Lutfen E, H veya 0") != string::npos &&
+          log.find("Kesinlestirme iptal edildi") != string::npos, "Gecersiz onay ve iptal");
+    check(log.find("Sinav (Exam)") != string::npos && log.find("YT/YZ") != string::npos,
+          "Turkce secenekler");
+    check(log.find("Kalan agirlik: %70.00") != string::npos &&
+          log.find("Yeni degerlendirme eklenemez") != string::npos, "Kalan agirlik");
+    check(log.find("Oturum kapatildi") != string::npos && own.scored == 1 &&
+          own.added == 3 && own.policies == 2, "Geri donuslerde veri korunur");
+    cout << "\n" << (22 - failed) << "/22 test basarili.\n";
     return failed == 0 ? 0 : 1;
 }

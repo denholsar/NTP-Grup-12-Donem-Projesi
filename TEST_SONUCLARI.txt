@@ -41,5 +41,13 @@ PASS: Kullaniciya hata mesajlari gosterildi
 PASS: Gecersiz secim reddedildi
 PASS: Puanlar iki ondalik basamakla gosterildi
 PASS: Menu cikisinda yazdirma ayarlari korundu
+PASS: Ders seciminde yetki
+PASS: Ogrenci secimi
+PASS: Ders durumuna gore erken uyari
+PASS: Not ozeti
+PASS: Gecersiz onay ve iptal
+PASS: Turkce secenekler
+PASS: Kalan agirlik
+PASS: Geri donuslerde veri korunur
 
-14/14 test basarili.
+22/22 test basarili.
