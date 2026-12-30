@@ -78,8 +78,6 @@ int main() {
         std::cout << "HATA: " << e.what() << "\n";
     }
 
-    // Etkileşimli öğrenci menüsünü denemek istersen aşağıdaki satırın yorumunu kaldır:
-    // ali->showMenu(dept);
 
     return 0;
 }
